@@ -1,0 +1,33 @@
+export const PALETTE = {
+  bgDeep: '#050814',
+  bgHorizon: '#0b1026',
+  cyan: '#3df5ff',
+  teal: '#1ee6b8',
+  magenta: '#ff4fd8',
+  violet: '#9d6bff',
+  amber: '#ffbe3d',
+  coral: '#ff526c',
+  white: '#f4f8ff',
+} as const;
+
+export const GAME = {
+  maxDt: 0.05,
+  playerSpeed: 370,
+  playerAccel: 14,
+  playerDrag: 6,
+  playerRadius: 16,
+  playerMaxHp: 4,
+  fireInterval: 0.145,
+  overdriveFireInterval: 0.085,
+  overdriveDuration: 7.5,
+  bulletSpeed: 760,
+  enemyBulletSpeed: 235,
+  dashSpeed: 880,
+  dashDuration: 0.19,
+  dashCooldown: 1.5,
+  invulnAfterHit: 1.15,
+  comboDuration: 3.4,
+  maxCombo: 12,
+  shardMagnetRange: 190,
+  starCount: 115,
+} as const;

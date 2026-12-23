@@ -1,0 +1,26 @@
+{
+  "name": "aether-drift",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A graphics-rich neon arcade space shooter built with TypeScript, Vite, Vitest, ESLint, and GitHub Actions CI/CD to GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "globals": "^15.14.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.21.0",
+    "vite": "^6.0.11",
+    "vitest": "^2.1.8"
+  }
+}

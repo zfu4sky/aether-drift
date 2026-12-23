@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Aether Drift — a neon deep-space arcade shooter built with TypeScript, Vite, and automated GitHub Actions CI/CD." />
+    <title>Aether Drift</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <canvas id="game-canvas" aria-label="Aether Drift game canvas"></canvas>
+
+      <!-- Minimal live HUD -->
+      <header id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-group hud-left">
+          <div class="stat-card">
+            <span class="label">SCORE</span>
+            <span id="hud-score" class="value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">WAVE</span>
+            <span id="hud-wave" class="value accent-cyan">1</span>
+          </div>
+          <div class="stat-card combo-card">
+            <span class="label">COMBO</span>
+            <span id="hud-combo" class="value accent-magenta">x1</span>
+            <div class="bar-track"><div id="hud-combo-bar" class="bar-fill combo-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="meter-group">
+            <span class="label">SHIELD</span>
+            <div id="hud-hp" class="hp-pips"></div>
+          </div>
+          <div class="meter-group">
+            <span class="label">DASH</span>
+            <div class="bar-track wide"><div id="hud-dash-bar" class="bar-fill dash-fill"></div></div>
+          </div>
+          <div id="hud-overdrive-wrap" class="meter-group hidden">
+            <span class="label accent-amber">OVERDRIVE</span>
+            <div class="bar-track wide"><div id="hud-overdrive-bar" class="bar-fill overdrive-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle audio" title="Toggle sound">
+            SFX ON
+          </button>
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P / Esc)">
+            PAUSE
+          </button>
+        </div>
+      </header>
+
+      <!-- Title Overlay -->
+      <section id="overlay-title" class="overlay">
+        <div class="panel hero-panel">
+          <p class="eyebrow">NEON ORBITAL ARCADE</p>
+          <h1 class="title">AETHER DRIFT</h1>
+          <p class="subtitle">
+            Weave through deep-space swarms, chain plasma combos, and phase-dash through enemy fire.
+          </p>
+          <div class="best-pill">
+            <span>HIGH SCORE</span>
+            <strong id="title-best">0</strong>
+          </div>
+          <button id="btn-start" class="primary-btn" type="button">LAUNCH MISSION</button>
+          <div class="controls-grid">
+            <div><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</div>
+            <div><kbd>Mouse</kbd> / <kbd>Space</kbd> Aim &amp; Fire</div>
+            <div><kbd>Shift</kbd> / <kbd>Right-Click</kbd> Phase Dash</div>
+            <div><kbd>P</kbd> / <kbd>Esc</kbd> Pause</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="overlay-pause" class="overlay hidden">
+        <div class="panel">
+          <p class="eyebrow">MISSION PAUSED</p>
+          <h2 class="panel-title">HOLDING ORBIT</h2>
+          <div class="button-row">
+            <button id="btn-resume" class="primary-btn" type="button">RESUME</button>
+            <button id="btn-restart-pause" class="secondary-btn" type="button">RESTART</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="overlay-gameover" class="overlay hidden">
+        <div class="panel">
+          <p class="eyebrow accent-coral">SHIELD DEPLETED</p>
+          <h2 class="panel-title">SIGNAL LOST</h2>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="label">SCORE</span>
+              <strong id="final-score" class="value">0</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">BEST</span>
+              <strong id="final-best" class="value accent-amber">0</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">WAVE</span>
+              <strong id="final-wave" class="value accent-cyan">1</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">ELIMINATED</span>
+              <strong id="final-kills" class="value accent-magenta">0</strong>
+            </div>
+          </div>
+          <button id="btn-retry" class="primary-btn" type="button">PLAY AGAIN</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
