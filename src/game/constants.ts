@@ -1,7 +1,7 @@
 export const PALETTE = {
   bgDeep: '#050814',
   bgHorizon: '#0b1026',
-  cyan: '#3df5ff',
+  cyan: '#4dff9a',
   teal: '#1ee6b8',
   magenta: '#ff4fd8',
   violet: '#9d6bff',
@@ -12,7 +12,7 @@ export const PALETTE = {
 
 export const GAME = {
   maxDt: 0.05,
-  playerSpeed: 370,
+  playerSpeed: 420,
   playerAccel: 14,
   playerDrag: 6,
   playerRadius: 16,
